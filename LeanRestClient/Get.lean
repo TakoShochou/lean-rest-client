@@ -16,8 +16,10 @@ open
   Std.Http
   Std.Http.Protocol.H1
 
+/-- Client side HTTP1.1 state machine -/
 abbrev ClientState := Machine .sending
 
+/-- sends request -/
 def sendRequest
   (sock : Socket.Client)
   (req : Request.Head)
@@ -35,6 +37,12 @@ def sendRequest
     sock.sendAll result.output.data |>.block
   pure machine
 
+/-- receives response
+TODO replace .block with .await
+TODO https://lean-lang.org/doc/reference/latest/IO/Async
+TODO https://lean-lang.org/doc/api/Std/Async/Basic.html
+@see https://lean-lang.org/doc/reference/latest/IO/Tasks-and-Threads/
+-/
 partial def recieveResponse
   (sock : Socket.Client)
   (machine : ClientState)
