@@ -83,7 +83,6 @@ partial def recieveResponse
 https://github.com/leanprover/lean4/pull/16856
 https://github.com/leanprover/lean4/pull/12146
 https://leanprover-community.github.io/mathlib4_docs/Std/Http/Protocol/H1.html
-https://leanprover-community.github.io/mathlib4_docs/Std/Http/Protocol/H1.html
 -/
 def getService (url : String): IO UInt32 := do
   IO.println s!"get url={url}"
