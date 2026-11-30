@@ -26,7 +26,7 @@ def runRootCmd (_p : Parsed) : IO UInt32 := pure 0
 
 def rootCmd : Cmd :=
   Cmd.mk
-    "restii"
+    "CMD"
     "0.0.1"
     "REST client written in Lean 4"
     none
